@@ -10,8 +10,8 @@ Currently shipping agentic marketing workflows at [yorCMO](https://yorcmo.com) a
 
 - [**n8n-to-code**](https://github.com/ramil-lina36/portfolio/tree/main/n8n-to-code) — the same lead-qualification workflow built two ways, as an n8n graph and as a Python agent with structured LLM output. A practical comparison of visual orchestrators vs code-based agentic systems.
 - [**scraper-to-structured**](https://github.com/ramil-lina36/portfolio/tree/main/scraper-to-structured) — Playwright scraper for the Hacker News front page, with LLM-driven enrichment (category, tech tags, clickbait flag) into typed Pydantic models persisted to SQLite.
-
-More projects landing: a RAG knowledge base and a browser voice agent.
+- [**rag-marketing-kb**](https://github.com/ramil-lina36/portfolio/tree/main/rag-marketing-kb) — Retrieval-Augmented Generation over a marketing strategy corpus with inline numbered citations. Local ONNX embeddings, ChromaDB, Groq generation, Gradio UI. The full RAG loop in ~150 lines, no LangChain.
+- [**voice-agent**](https://github.com/ramil-lina36/portfolio/tree/main/voice-agent) — Browser-based voice agent on Next.js + Vercel Edge. Web Speech API for in-browser STT and TTS, Groq behind a server-side proxy. Zero per-minute cost. **[Live demo](https://voice-agent-five-amber.vercel.app)**.
 
 ## Stack
 
