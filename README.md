@@ -12,6 +12,7 @@ Currently shipping agentic marketing workflows at [yorCMO](https://yorcmo.com) a
 - [**scraper-to-structured**](https://github.com/ramil-lina36/portfolio/tree/main/scraper-to-structured) — Playwright scraper for the Hacker News front page, with LLM-driven enrichment (category, tech tags, clickbait flag) into typed Pydantic models persisted to SQLite.
 - [**rag-marketing-kb**](https://github.com/ramil-lina36/portfolio/tree/main/rag-marketing-kb) — Retrieval-Augmented Generation over a marketing strategy corpus with inline numbered citations. Local ONNX embeddings, ChromaDB, Groq generation, Gradio UI. The full RAG loop in ~150 lines, no LangChain.
 - [**web**](https://github.com/ramil-lina36/portfolio/tree/main/web) — Unified Next.js portfolio site. Landing page plus an in-browser voice agent at `/voice-agent` (Web Speech API, Groq behind a Vercel Edge proxy, zero per-minute cost). **[Live site](https://ramil-lina.vercel.app)**.
+- [**truckops-mvp**](https://github.com/ramil-lina36/portfolio/tree/main/truckops-mvp) — Operational MVP slice for a Trucking OS. Driver list with computed scores and tiers, driver detail with score breakdown, and "post a load → LLM ranks the top 3 drivers with reasoning" flow. Next.js + Groq, with the data layer structured to swap to Supabase. **[Live demo](https://truckops-mvp.vercel.app)**.
 
 ## Stack
 
