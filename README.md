@@ -12,6 +12,8 @@ Currently shipping agentic marketing workflows at [yorCMO](https://yorcmo.com) a
 
 | Project | What it is | Where |
 |---|---|---|
+| Freight Invoice Audit | Upload an X12 210 freight invoice: it is parsed, every charge is priced from the carrier contract, and each exception cites its clause and waits for a person to approve it. The same audit is served to agents over MCP | [Live](https://ramil-lina.vercel.app/freight/audit) |
+| Freight Dashboard | Freight-audit reporting over 3,000 invoice lines; a check recomputes every number on the page from the source rows, to the cent | [Live](https://ramil-lina.vercel.app/freight) |
 | Agent evals | A production prompt scored against 49 hand-labelled items on two models: accuracy, correction rate, latency, cost | [Live](https://ramil-lina.vercel.app/evals) |
 | Company Intel | Paste a company URL; the site crawls it live, indexes it and answers five questions with numbered citations | [Live](https://ramil-lina.vercel.app/company-intel) |
 | Engineering Intelligence Hub | Developer RAG over a monorepo: READMEs, code by symbol, architecture diagrams, incident postmortems; answers cite file and line | [Live](https://ramil-lina.vercel.app/eng-hub) |
