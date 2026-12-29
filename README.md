@@ -1,36 +1,51 @@
-# Ramil A. Lina
+# Ramil A. Lina — Senior Automation & Agentic Engineer
 
-Automation Expert with 16+ years building end-to-end systems across marketing, logistics, and e-commerce. Hands-on across the modern AI stack: LLM integration, RAG pipelines, agentic workflows, and voice AI. Full-stack and data engineering depth to ship them into production, not just prototype.
+I build LLM agents that do real work with a human approving the result, and I run the platform under them.
 
-Currently shipping agentic marketing workflows at [yorCMO](https://yorcmo.com) and internal tooling at Unicorn Egg.
+**Portfolio, live demos and resume:** https://ramil-lina.vercel.app · **Resume (PDF):** https://ramil-lina.vercel.app/resume.pdf
 
-## Featured work
+Automation and agentic engineer with 16+ years, about ten of them in freight audit and logistics data at Trax Technologies, CT Global Freight Verification and Data2Logistics, then e-commerce and marketing platforms. I take LLM agents from prototype to production: the Python services and MCP servers they call tools through, the multi-tenant platform that keeps each client's data separate, Docker-based deployment with CI/CD, and the SQL reporting on top where the totals have to be exact.
 
-[**ramil-lina36/portfolio**](https://github.com/ramil-lina36/portfolio) collects code-based reference implementations of patterns I ship in production:
+Currently shipping agentic marketing workflows at [yorCMO](https://yorcmo.com) and internal tooling at Unicorn Egg. Open to senior agentic and AI platform roles. Remote, with US Eastern overlap.
 
-- [**n8n-to-code**](https://github.com/ramil-lina36/portfolio/tree/main/n8n-to-code) — the same lead-qualification workflow built two ways, as an n8n graph and as a Python agent with structured LLM output. A practical comparison of visual orchestrators vs code-based agentic systems.
-- [**scraper-to-structured**](https://github.com/ramil-lina36/portfolio/tree/main/scraper-to-structured) — Playwright scraper for the Hacker News front page, with LLM-driven enrichment (category, tech tags, clickbait flag) into typed Pydantic models persisted to SQLite.
-- [**rag-marketing-kb**](https://github.com/ramil-lina36/portfolio/tree/main/rag-marketing-kb) — Retrieval-Augmented Generation over a marketing strategy corpus with inline numbered citations. Local ONNX embeddings, ChromaDB, Groq generation, Gradio UI. The full RAG loop in ~150 lines, no LangChain.
-- [**web**](https://github.com/ramil-lina36/portfolio/tree/main/web) — Unified Next.js portfolio site. Landing page plus an in-browser voice agent at `/voice-agent` (Web Speech API, Groq behind a Vercel Edge proxy, zero per-minute cost). **[Live site](https://ramil-lina.vercel.app)**.
-- [**truckops-mvp**](https://github.com/ramil-lina36/portfolio/tree/main/truckops-mvp) — Operational MVP slice for a Trucking OS. Driver list with computed scores and tiers, driver detail with score breakdown, and "post a load → LLM ranks the top 3 drivers with reasoning" flow. Next.js + Groq, with the data layer structured to swap to Supabase. **[Live demo](https://truckops-mvp.vercel.app)**.
+## Live demos
+
+| Project | What it is | Where |
+|---|---|---|
+| Agent evals | A production prompt scored against 49 hand-labelled items on two models: accuracy, correction rate, latency, cost | [Live](https://ramil-lina.vercel.app/evals) |
+| Company Intel | Paste a company URL; the site crawls it live, indexes it and answers five questions with numbered citations | [Live](https://ramil-lina.vercel.app/company-intel) |
+| Engineering Intelligence Hub | Developer RAG over a monorepo: READMEs, code by symbol, architecture diagrams, incident postmortems; answers cite file and line | [Live](https://ramil-lina.vercel.app/eng-hub) |
+| Fitness Meal Plans | Macro-tracked meal plans with per-customer swaps, group ordering and a pricing engine; Playwright tests in CI, OIDC admin | [Live](https://ramil-lina.vercel.app/fitmeal) |
+| TruckOps MVP | Driver scores and tiers; post a load and the LLM ranks the top 3 drivers with reasoning | [Live](https://truckops-mvp.vercel.app) |
+| Dental clinic system | Live for a clinic: patients, appointments, billing with installments; offline-capable, Supabase behind it | [Live](https://dental-clinic-app-kappa-seven.vercel.app) |
+| Job Radar | Parses the HN "Who is hiring?" thread into structured postings, scored for fit on a daily cron | [Live](https://ramil-lina.vercel.app/job-radar) |
+| HN Pulse | Daily Hacker News snapshot classified by an LLM, refreshed by cron | [Live](https://ramil-lina.vercel.app/hn-pulse) |
+| Voice Agent | Browser voice chat on the Web Speech API with Groq behind an edge function | [Live](https://ramil-lina.vercel.app/voice-agent) |
+| KHAITO | EDI translator in Rust (Axum, tokio, SQLx): X12 210, 214, 810 and 856 normalized into typed records behind an HTTP API | Private |
+
+Reference implementations (workflow-to-agent migration, an LLM PR reviewer as a GitHub Action, cited RAG in ~150 lines, Playwright scraping with LLM enrichment) are written up on the [portfolio site](https://ramil-lina.vercel.app).
+
+## Frameworks I authored (open source)
+
+- [**Bao**](https://github.com/ramil-lina36/bao-framework) — Python web framework built for AI agents to operate: every command scriptable and its result checkable. On PyPI as [`bao-framework`](https://pypi.org/project/bao-framework/).
+- [**Pating**](https://pypi.org/project/pating/) — pure-Python `.paw` templating engine (Jinja2-class templating plus Alpine- and HTMX-style directives).
+- [**Pawikan**](https://github.com/ramil-lina36/pawikan) — TypeScript compiler for the same `.paw` syntax: compile-time reactivity, no virtual DOM, SSR, 5.6 KB runtime.
+
+## How I build
+
+- **Agents whose output is checked, not trusted.** A ticket-to-pull-request pipeline: triage writes a numbered acceptance checklist, the implement agent works on a branch, an acceptance check with a clean context scores the diff, then an AI test and human UAT. The agent never pushes to main.
+- **Multi-tenant by construction.** Postgres row-level security as the second line of defence, per-org secrets, 60-second purpose-bound JWTs between services, audit logs.
+- **Containerized to build, test and scale.** Docker Compose stacks on DigitalOcean with production and test side by side, health checks, CI gates on every pull request, Trivy CVE and secret scanning.
+- **Reports where the totals must be exact.** Exact-total tests against the source, version diffs that separate data defects from formatting, scheduled management reports.
 
 ## Stack
 
-**AI:** Anthropic, OpenAI, Groq, ElevenLabs, Bland.ai, structured output via Pydantic, RAG, tool use, prompt engineering
-**Backend:** Python, FastAPI, Node.js, C#.NET, PostgreSQL, Supabase, BigQuery
-**Frontend:** Next.js, Vue 3, JavaScript, TypeScript
-**Automation:** n8n, Zapier, Make, Power Automate, Warp OZ
-**Scraping & Data:** Playwright, BeautifulSoup, Selenium, Power BI, Qlik
-**Integrations:** Stripe, Shopify, GoHighLevel, HubSpot, Retool, Xero
-**EDI:** X12, EDIFACT, SPS Commerce, Orderfu, IBM Sterling
-**Cloud & Hosting:** Digital Ocean, Vercel, Modal (serverless GPU/CPU), GCP, Azure
-
-## What I focus on
-
-- Designing RAG and agentic systems that ship to production, not stay in a notebook
-- Migrating fragile no-code automations into maintainable, version-controlled code
-- Building full-stack tools around the marketing, fulfillment, and ops lifecycle
-- Turning operational data into structured analytical signal
+- **Agentic systems:** Anthropic API (tool use), OpenAI API, MCP servers and clients, tool-calling loops, human approval points, RAG (chunking, BM25 and vector retrieval, query rewrite and rerank, cited answers, retrieval evals), hand-labelled evals, run tracing with token and cost counts
+- **Languages and frameworks:** Python, TypeScript, JavaScript, Rust, C#.NET, SQL; FastAPI, Vue 3, Next.js, Laravel, Axum
+- **Data and reporting:** BigQuery, PostgreSQL, MSSQL, Supabase, SQLite; ETL/ELT, reconciliation, Power BI, Qlik
+- **DevOps and security:** Docker, DigitalOcean, Vercel, Supabase Edge Functions, GitHub Actions, Trivy, multi-tenant isolation (Postgres RLS), OIDC with PKCE, JWT
+- **Integrations:** Oracle NetSuite (certified), HubSpot (certified), GoHighLevel, SAP, Dynamics 365, EDI X12 and EDIFACT, SPS Commerce, Shopify, Stripe, Xero
+- **Orchestrators:** n8n, Make, Zapier, Shopify Flow, Power Automate
 
 ## Reach me
 
